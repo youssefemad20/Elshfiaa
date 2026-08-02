@@ -1,0 +1,1881 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>صيدلية الشفاء | دواك لحد باب بيتك في دقائق</title>
+  <meta name="description" content="صيدلية الشفاء - خدمتكم الدوائية واستشاراتكم الطبية على مدار اليوم. توصيل سريع، توفر الأدوية والمستلزمات الطبية بأعلى جودة.">
+  
+  <!-- Google Fonts: Tajawal & Readex Pro for clean, modern Arabic typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       DESIGN SYSTEM & TOKENS
+       Designed specifically for a warm, trustworthy, fast Egyptian Pharmacy.
+       Palette: Deep Emerald Green, Fresh Mint, Warm Gold Accent, Slate Text.
+       ========================================================================== */
+    :root {
+      /* Primary Brand Colors */
+      --primary: #0D5C46;         /* Deep Emerald Green - Trust, Health & Pharmacy identity */
+      --primary-hover: #094736;
+      --primary-light: #E8F5F1;   /* Soft Sage Tint */
+      --accent-mint: #10B981;     /* Vibrant Mint - Speed & Vitality */
+      --accent-mint-light: #D1FAE5;
+      
+      /* Warm Neighborhood Accent */
+      --accent-warm: #F59E0B;     /* Warm Amber/Gold - Friendly, approachability */
+      --accent-warm-light: #FEF3C7;
+
+      /* Neutrals & Backgrounds */
+      --bg-main: #F8FAFC;         /* Clean soft background, easy on the eyes */
+      --bg-card: #FFFFFF;
+      --bg-alt: #F1F5F9;
+      
+      /* Typography Colors */
+      --text-main: #0F172A;       /* High-contrast slate for fast readability */
+      --text-muted: #475569;
+      --text-light: #64748B;
+      --border-color: #E2E8F0;
+
+      /* UI & Elevation */
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+      
+      --shadow-sm: 0 2px 4px rgba(13, 92, 70, 0.04);
+      --shadow-md: 0 6px 16px rgba(13, 92, 70, 0.08);
+      --shadow-lg: 0 12px 28px rgba(13, 92, 70, 0.12);
+
+      --font-heading: 'Tajawal', sans-serif;
+      --font-body: 'Readex Pro', sans-serif;
+      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Reset & CSS Baseline */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+    }
+
+    /* Container Utility */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Typography Utilities */
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--primary);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 3rem auto;
+    }
+
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: var(--primary-light);
+      color: var(--primary);
+      padding: 0.35rem 1rem;
+      border-radius: var(--radius-full);
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      border: 1px solid rgba(13, 92, 70, 0.12);
+    }
+
+    .section-title {
+      font-size: 1.875rem;
+      margin-bottom: 0.75rem;
+      color: var(--text-main);
+    }
+
+    @media (min-width: 768px) {
+      .section-title {
+        font-size: 2.35rem;
+      }
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* Button System (Mobile Touch Optimized >= 48px height) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      padding: 0.85rem 1.6rem;
+      min-height: 52px;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: var(--transition);
+      border: 2px solid transparent;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .btn-whatsapp {
+      background-color: #25D366;
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.35);
+    }
+
+    .btn-whatsapp:hover, .btn-whatsapp:focus-visible {
+      background-color: #20BA5A;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary:hover, .btn-primary:focus-visible {
+      background-color: var(--primary-hover);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-outline:hover, .btn-outline:focus-visible {
+      background-color: var(--primary-light);
+      transform: translateY(-2px);
+    }
+
+    .btn-icon {
+      width: 24px;
+      height: 24px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       TOP ANNOUNCEMENT BAR
+       ========================================================================== */
+    .announcement-bar {
+      background-color: var(--primary);
+      color: #FFFFFF;
+      font-size: 0.85rem;
+      padding: 0.5rem 0;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .announcement-content {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .announcement-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #10B981;
+      border-radius: 50%;
+      display: inline-block;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.3);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6); }
+      70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    /* ==========================================================================
+       HEADER & NAVIGATION
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+      transition: var(--transition);
+    }
+
+    .navbar-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--primary), var(--accent-mint));
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+    }
+
+    .logo-subtitle {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-link {
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      transition: var(--transition);
+      position: relative;
+      padding: 0.4rem 0;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 0%;
+      height: 2px;
+      background-color: var(--primary);
+      transition: var(--transition);
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--primary);
+    }
+
+    .nav-link:hover::after, .nav-link.active::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    /* Mobile Hamburger Menu Button */
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+      color: var(--primary);
+      min-height: 44px;
+      min-width: 44px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (max-width: 900px) {
+      .nav-menu {
+        position: fixed;
+        top: 76px;
+        right: -100%;
+        width: 100%;
+        max-width: 320px;
+        height: calc(100vh - 76px);
+        background-color: var(--bg-card);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 2rem 1.5rem;
+        gap: 1.5rem;
+        box-shadow: -4px 0 20px rgba(0, 0, 0, 0.1);
+        transition: var(--transition);
+      }
+
+      .nav-menu.is-active {
+        right: 0;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+
+      .nav-actions .btn-header-call {
+        display: none;
+      }
+    }
+
+    /* ==========================================================================
+       HERO SECTION
+       ========================================================================== */
+    .hero {
+      padding: 3rem 0 4rem 0;
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at top right, var(--primary-light) 0%, var(--bg-main) 60%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    @media (min-width: 992px) {
+      .hero-grid {
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 3.5rem;
+      }
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .hours-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: var(--accent-warm-light);
+      color: #B45309;
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      padding: 0.4rem 1rem;
+      border-radius: var(--radius-full);
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-title {
+      font-size: 2.2rem;
+      color: var(--text-main);
+      margin-bottom: 1rem;
+      letter-spacing: -0.5px;
+    }
+
+    .hero-title span {
+      color: var(--primary);
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero-title span::after {
+      content: '';
+      position: absolute;
+      bottom: 2px;
+      left: 0;
+      width: 100%;
+      height: 8px;
+      background-color: var(--accent-mint-light);
+      z-index: -1;
+      border-radius: 4px;
+    }
+
+    @media (min-width: 768px) {
+      .hero-title {
+        font-size: 3rem;
+      }
+    }
+
+    .hero-description {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      max-width: 540px;
+      line-height: 1.7;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      width: 100%;
+      margin-bottom: 2rem;
+    }
+
+    .hero-ctas .btn {
+      flex: 1 1 200px;
+    }
+
+    .trust-badges {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-color);
+      width: 100%;
+    }
+
+    .trust-badge-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .trust-badge-icon {
+      width: 20px;
+      height: 20px;
+      color: var(--primary);
+    }
+
+    /* Hero Prescription Quick Card */
+    .hero-card-wrapper {
+      position: relative;
+    }
+
+    .prescription-card {
+      background-color: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(13, 92, 70, 0.08);
+      position: relative;
+    }
+
+    .card-badge-top {
+      position: absolute;
+      top: -12px;
+      left: 24px;
+      background: linear-gradient(135deg, var(--primary), var(--accent-mint));
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.85rem;
+      border-radius: var(--radius-full);
+    }
+
+    .prescription-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .prescription-icon {
+      width: 48px;
+      height: 48px;
+      background-color: var(--primary-light);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+    }
+
+    .prescription-title-text h3 {
+      font-size: 1.2rem;
+      color: var(--text-main);
+    }
+
+    .prescription-title-text p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .prescription-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      background-color: var(--bg-main);
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px dashed var(--border-color);
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      background-color: var(--primary);
+      color: #FFFFFF;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .step-text h4 {
+      font-size: 0.95rem;
+      color: var(--text-main);
+      margin-bottom: 0.15rem;
+    }
+
+    .step-text p {
+      font-size: 0.8rem;
+      color: var(--text-light);
+    }
+
+    /* ==========================================================================
+       SERVICES SECTION
+       ========================================================================== */
+    .services-section {
+      padding: 5rem 0;
+      background-color: var(--bg-card);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(1, 1fr);
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .services-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .service-card {
+      background-color: var(--bg-main);
+      border-radius: var(--radius-md);
+      padding: 2rem 1.5rem;
+      border: 1px solid var(--border-color);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 4px;
+      background-color: transparent;
+      transition: var(--transition);
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      background-color: #FFFFFF;
+      border-color: rgba(13, 92, 70, 0.2);
+    }
+
+    .service-card:hover::before {
+      background-color: var(--primary);
+    }
+
+    .service-icon-box {
+      width: 56px;
+      height: 56px;
+      background-color: var(--primary-light);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      margin-bottom: 1.25rem;
+      transition: var(--transition);
+    }
+
+    .service-card:hover .service-icon-box {
+      background-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .service-title {
+      font-size: 1.2rem;
+      margin-bottom: 0.6rem;
+      color: var(--text-main);
+    }
+
+    .service-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       WHY CHOOSE US SECTION
+       ========================================================================== */
+    .why-us-section {
+      padding: 5rem 0;
+      background: linear-gradient(180deg, var(--bg-main) 0%, var(--primary-light) 100%);
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .why-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .why-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .why-card {
+      background-color: var(--bg-card);
+      padding: 1.75rem;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-color);
+      transition: var(--transition);
+    }
+
+    .why-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+    }
+
+    .why-icon {
+      width: 44px;
+      height: 44px;
+      background-color: var(--accent-mint-light);
+      color: #047857;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    .why-title {
+      font-size: 1.15rem;
+      color: var(--text-main);
+      margin-bottom: 0.5rem;
+    }
+
+    .why-desc {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       LOCATION & HOURS SECTION
+       ========================================================================== */
+    .location-section {
+      padding: 5rem 0;
+      background-color: var(--bg-card);
+    }
+
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    @media (min-width: 992px) {
+      .location-grid {
+        grid-template-columns: 1fr 1fr;
+        align-items: stretch;
+      }
+    }
+
+    .location-info-card {
+      background-color: var(--bg-main);
+      padding: 2.25rem;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .info-group {
+      margin-bottom: 1.75rem;
+    }
+
+    .info-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .info-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .info-icon-wrapper {
+      width: 36px;
+      height: 36px;
+      background-color: var(--primary-light);
+      color: var(--primary);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .info-header h3 {
+      font-size: 1.15rem;
+      color: var(--text-main);
+    }
+
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.5rem;
+    }
+
+    .hours-table tr {
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .hours-table tr:last-child {
+      border-bottom: none;
+    }
+
+    .hours-table td {
+      padding: 0.65rem 0;
+      font-size: 0.9rem;
+    }
+
+    .hours-table .day {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .hours-table .time {
+      color: var(--text-muted);
+      text-align: left;
+    }
+
+    .hours-table .badge-open {
+      display: inline-block;
+      background-color: var(--accent-mint-light);
+      color: #047857;
+      font-size: 0.75rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--radius-full);
+      font-weight: 600;
+      margin-right: 0.5rem;
+    }
+
+    /* Map Card Placeholder */
+    .map-card {
+      background-color: var(--primary-light);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-color);
+      overflow: hidden;
+      position: relative;
+      min-height: 350px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .map-placeholder-bg {
+      position: absolute;
+      inset: 0;
+      background: 
+        radial-gradient(circle at 30% 40%, rgba(16, 185, 129, 0.12) 0%, transparent 50%),
+        radial-gradient(circle at 70% 80%, rgba(13, 92, 70, 0.15) 0%, transparent 50%),
+        linear-gradient(135deg, #e6f4f1 0%, #d8ece7 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Decorative Map Roads Grid */
+    .map-graphic {
+      width: 100%;
+      height: 100%;
+      opacity: 0.4;
+      background-image: 
+        linear-gradient(to right, rgba(13, 92, 70, 0.1) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(13, 92, 70, 0.1) 1px, transparent 1px);
+      background-size: 30px 30px;
+    }
+
+    .map-pin-container {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 2;
+    }
+
+    .map-pin {
+      width: 48px;
+      height: 48px;
+      background-color: var(--primary);
+      color: #FFFFFF;
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(13, 92, 70, 0.35);
+      border: 3px solid #FFFFFF;
+      animation: bounce 2s infinite;
+    }
+
+    .map-pin svg {
+      transform: rotate(45deg);
+      width: 22px;
+      height: 22px;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translate(0, 0) rotate(-45deg); }
+      50% { transform: translate(0, -10px) rotate(-45deg); }
+    }
+
+    .map-label {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: var(--radius-full);
+      margin-top: 0.75rem;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-color);
+      white-space: nowrap;
+    }
+
+    .map-card-footer {
+      position: relative;
+      z-index: 3;
+      margin: 1.5rem;
+      background-color: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      padding: 1.25rem;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .map-address-summary p {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    .map-address-summary span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       CONTACT & ORDER CTA SECTION
+       ========================================================================== */
+    .contact-section {
+      padding: 5rem 0;
+      background: linear-gradient(135deg, var(--primary) 0%, #063C2D 100%);
+      color: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-section::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .contact-wrapper {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .contact-section .section-title {
+      color: #FFFFFF;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    @media (min-width: 768px) {
+      .contact-section .section-title {
+        font-size: 2.5rem;
+      }
+    }
+
+    .contact-section .section-subtitle {
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 1.1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .contact-buttons-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.25rem;
+      margin-bottom: 3rem;
+    }
+
+    .btn-contact-whatsapp {
+      background-color: #25D366;
+      color: #FFFFFF;
+      font-size: 1.1rem;
+      padding: 1rem 2rem;
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4);
+    }
+
+    .btn-contact-whatsapp:hover {
+      background-color: #20BA5A;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(37, 211, 102, 0.5);
+    }
+
+    .btn-contact-phone {
+      background-color: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(8px);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      font-size: 1.1rem;
+      padding: 1rem 2rem;
+    }
+
+    .btn-contact-phone:hover {
+      background-color: rgba(255, 255, 255, 0.25);
+      transform: translateY(-3px);
+    }
+
+    .social-links-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.25rem;
+    }
+
+    .social-btn {
+      width: 48px;
+      height: 48px;
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      transition: var(--transition);
+    }
+
+    .social-btn:hover {
+      background-color: #FFFFFF;
+      color: var(--primary);
+      transform: translateY(-3px);
+    }
+
+    /* FAQ Accordion Sub-section */
+    .faq-wrapper {
+      margin-top: 3.5rem;
+      padding-top: 3rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      text-align: right;
+    }
+
+    .faq-title {
+      font-size: 1.35rem;
+      color: #FFFFFF;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .faq-accordion {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .faq-item {
+      background-color: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .faq-header {
+      width: 100%;
+      padding: 1rem 1.25rem;
+      background: none;
+      border: none;
+      color: #FFFFFF;
+      font-size: 1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      text-align: right;
+    }
+
+    .faq-icon {
+      transition: var(--transition);
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+    }
+
+    .faq-item.is-open .faq-icon {
+      transform: rotate(180deg);
+    }
+
+    .faq-body {
+      padding: 0 1.25rem 1rem 1.25rem;
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.85);
+      line-height: 1.6;
+      display: none;
+    }
+
+    .faq-item.is-open .faq-body {
+      display: block;
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    .footer {
+      background-color: #0A111E;
+      color: #94A3B8;
+      padding: 4rem 0 2rem 0;
+      font-size: 0.9rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      margin-bottom: 3rem;
+    }
+
+    @media (min-width: 768px) {
+      .footer-grid {
+        grid-template-columns: 2fr 1fr 1fr;
+      }
+    }
+
+    .footer-brand p {
+      margin-top: 1rem;
+      line-height: 1.7;
+      max-width: 360px;
+      color: #64748B;
+    }
+
+    .footer-heading {
+      color: #FFFFFF;
+      font-size: 1.05rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .footer-links a {
+      transition: var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-mint);
+    }
+
+    .footer-bottom {
+      padding-top: 2rem;
+      border-top: 1px solid #1E293B;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.85rem;
+      color: #64748B;
+    }
+
+    /* ==========================================================================
+       FLOATING STICKY WHATSAPP BUTTON (MOBILE FIRST)
+       ========================================================================== */
+    .floating-whatsapp {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 999;
+      background-color: #25D366;
+      color: #FFFFFF;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.45);
+      transition: var(--transition);
+      border: 2px solid #FFFFFF;
+    }
+
+    .floating-whatsapp:hover, .floating-whatsapp:focus-visible {
+      transform: scale(1.1);
+      box-shadow: 0 12px 28px rgba(37, 211, 102, 0.6);
+    }
+
+    .floating-whatsapp svg {
+      width: 32px;
+      height: 32px;
+      fill: #FFFFFF;
+    }
+
+    /* Accessibility focus styles */
+    :focus-visible {
+      outline: 3px solid var(--accent-warm);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Announcement Top Bar -->
+  <div class="announcement-bar">
+    <div class="container">
+      <div class="announcement-content">
+        <div class="announcement-item">
+          <span class="status-dot"></span>
+          <span>الصيدلية مفتوحة الآن لتلقي طلباتكم</span>
+        </div>
+        <div class="announcement-item">
+          <span>🚀 خدمة التوصيل السريع للمناطق المجاورة خلال 30 دقيقة</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar" id="header">
+    <div class="container navbar-container">
+      <!-- Logo -->
+      <a href="#hero" class="brand-logo" aria-label="صيدلية الشفاء - الرئيسية">
+        <div class="logo-icon">
+          <!-- Medical Cross & Green Leaf SVG Emblem -->
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20M2 12h20"/>
+            <circle cx="12" cy="12" r="9" stroke-width="1.8" stroke-dasharray="3 3"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-title">صيدلية الشفاء</span>
+          <span class="logo-subtitle">خدمة طبية وتوصيل سريع</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Menu -->
+      <nav aria-label="القائمة الرئيسية">
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="#hero" class="nav-link active">الرئيسية</a></li>
+          <li><a href="#services" class="nav-link">خدماتنا</a></li>
+          <li><a href="#why-us" class="nav-link">عن الصيدلية</a></li>
+          <li><a href="#location" class="nav-link">مواعيدنا وموقعنا</a></li>
+          <li><a href="#contact" class="nav-link">تواصل معنا</a></li>
+        </ul>
+      </nav>
+
+      <!-- Nav Actions -->
+      <div class="nav-actions">
+        <a href="https://wa.me/201000000000?text=%DD3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%B3%D8%A4%D8%A7%D9%84%20%D8%B9%D9%86%20%D8%AF%D9%88%D8%A7%D8%A1" target="_blank" rel="noopener" class="btn btn-whatsapp btn-header-call">
+          <svg class="btn-icon" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.84 14.09c-.25.7-.144 1.29-.71 1.83-.56.54-1.31.78-2.07.78-1.5 0-3.33-.8-4.83-2.3-1.5-1.5-2.3-3.33-2.3-4.83 0-.76.24-1.51.78-2.07.54-.566 1.13-.46 1.83-.21l1.19 1.19c.35.35.35.91 0 1.26l-.42.42c-.2.2-.2.51 0 .71.74.74 1.7 1.7 2.44 2.44.2.2.51.2.71 0l.42-.42c.35-.35.91-.35 1.26 0l1.19 1.19c.26.25.26.85.01 1.11z"/>
+          </svg>
+          <span>اطلب على واتساب</span>
+        </a>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero" id="hero">
+      <div class="container">
+        <div class="hero-grid">
+          
+          <!-- Hero Text Content -->
+          <div class="hero-content">
+            <div class="hours-pill">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+              </svg>
+              <span>مفتوحين يوميًا من 9 صباحًا حتى 12 منتصف الليل</span>
+            </div>
+
+            <h1 class="hero-title">
+              صحتك وصحة عائلتك أمانة.. <span>دواك يوصلك</span> لغاية باب البيت
+            </h1>
+
+            <p class="hero-description">
+              في صيدلية الشفاء بنوفرلك جميع الأدوية والمستلزمات الطبية الأصلية مع خدمة توصيل فورية واستشارة صيدلية متخصصة ومجانية.
+            </p>
+
+            <div class="hero-ctas">
+              <a href="https://wa.me/201000000000?text=%DD3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D8%A3%D8%AF%D9%88%D9%8A%D8%A9" target="_blank" rel="noopener" class="btn btn-whatsapp">
+                <svg class="btn-icon" viewBox="0 0 24 24">
+                  <path fill="currentColor" d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.84 14.09c-.25.7-.144 1.29-.71 1.83-.56.54-1.31.78-2.07.78-1.5 0-3.33-.8-4.83-2.3-1.5-1.5-2.3-3.33-2.3-4.83 0-.76.24-1.51.78-2.07.54-.566 1.13-.46 1.83-.21l1.19 1.19c.35.35.35.91 0 1.26l-.42.42c-.2.2-.2.51 0 .71.74.74 1.7 1.7 2.44 2.44.2.2.51.2.71 0l.42-.42c.35-.35.91-.35 1.26 0l1.19 1.19c.26.25.26.85.01 1.11z"/>
+                </svg>
+                <span>اطلب دلوقتي على واتساب</span>
+              </a>
+
+              <a href="tel:01000000000" class="btn btn-outline">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                <span>اتصل بنا مباشرة</span>
+              </a>
+            </div>
+
+            <!-- Trust Badges -->
+            <div class="trust-badges">
+              <div class="trust-badge-item">
+                <svg class="trust-badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                <span>توصيل سريع في دقائق</span>
+              </div>
+              <div class="trust-badge-item">
+                <svg class="trust-badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                <span>أدوية أصلية 100%</span>
+              </div>
+              <div class="trust-badge-item">
+                <svg class="trust-badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                <span>استشارة صيدلي مجانية</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Hero Prescription Quick Action Card -->
+          <div class="hero-card-wrapper">
+            <div class="prescription-card">
+              <div class="card-badge-top">الطلب أسهل مما تتخيل</div>
+              
+              <div class="prescription-header">
+                <div class="prescription-icon">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="12" y1="18" x2="12" y2="12"/>
+                    <line x1="9" y1="15" x2="15" y2="15"/>
+                  </svg>
+                </div>
+                <div class="prescription-title-text">
+                  <h3>معاك روشتة أو اسم دواء؟</h3>
+                  <p>إزاي تطلب من صيدلية الشفاء في خطوات بسيطة:</p>
+                </div>
+              </div>
+
+              <div class="prescription-steps">
+                <div class="step-item">
+                  <span class="step-num">1</span>
+                  <div class="step-text">
+                    <h4>صور الروشتة أو اكتب اسم الدواء</h4>
+                    <p>التقط صورة واضحة بالفيتا أو اكتب الاسم المطلوب.</p>
+                  </div>
+                </div>
+                <div class="step-item">
+                  <span class="step-num">2</span>
+                  <div class="step-text">
+                    <h4>ارسلها لينا مباشرة على الواتساب</h4>
+                    <p>الصيدلي هيراجع الطلب ويأكد معاك السعر والعنوان.</p>
+                  </div>
+                </div>
+                <div class="step-item">
+                  <span class="step-num">3</span>
+                  <div class="step-text">
+                    <h4>استلم طلبك عند باب البيت</h4>
+                    <p>مندوب التوصيل بيوصلك في أسرع وقت مع إمكانية الدفع كاش أو بنك.</p>
+                  </div>
+                </div>
+              </div>
+
+              <a href="https://wa.me/201000000000?text=%D9%85%D8%B9%D8%A7%D9%8A%D8%A7%20%D8%B1%D9%88%D8%B4%D8%AA%D8%A9%20%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%A8%D8%B9%D8%AA%D9%87%D8%A7" target="_blank" rel="noopener" class="btn btn-whatsapp" style="width: 100%;">
+                <svg class="btn-icon" viewBox="0 0 24 24">
+                  <path fill="currentColor" d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.84 14.09c-.25.7-.144 1.29-.71 1.83-.56.54-1.31.78-2.07.78-1.5 0-3.33-.8-4.83-2.3-1.5-1.5-2.3-3.33-2.3-4.83 0-.76.24-1.51.78-2.07.54-.566 1.13-.46 1.83-.21l1.19 1.19c.35.35.35.91 0 1.26l-.42.42c-.2.2-.2.51 0 .71.74.74 1.7 1.7 2.44 2.44.2.2.51.2.71 0l.42-.42c.35-.35.91-.35 1.26 0l1.19 1.19c.26.25.26.85.01 1.11z"/>
+                </svg>
+                <span>ارسل الروشتة الآن على واتساب</span>
+              </a>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section class="services-section" id="services">
+      <div class="container">
+        
+        <div class="section-header">
+          <span class="section-badge">خدمات صيدلية الشفاء</span>
+          <h2 class="section-title">كل ما تحتاجه لرعاية صحتك وصحة أسرتك</h2>
+          <p class="section-subtitle">نقدم مجموعة متكاملة من الخدمات الدوائية والطبية بعناية واحترافية فائقة.</p>
+        </div>
+
+        <div class="services-grid">
+          
+          <!-- Service 1: Fast Delivery -->
+          <article class="service-card">
+            <div class="service-icon-box">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="1" y="3" width="15" height="13"/>
+                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+                <circle cx="5.5" cy="18.5" r="2.5"/>
+                <circle cx="18.5" cy="18.5" r="2.5"/>
+              </svg>
+            </div>
+            <h3 class="service-title">توصيل سريع للمنزل</h3>
+            <p class="service-desc">توصيل دقيق وآمن لجميع الأدوية والمستلزمات الطبية لجميع المناطق المجاورة في أسرع وقت ممكن.</p>
+          </article>
+
+          <!-- Service 2: Medicine Availability -->
+          <article class="service-card">
+            <div class="service-icon-box">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.5 20.4l-7.9-7.9c-1.8-1.8-1.8-4.7 0-6.5l0 0c1.8-1.8 4.7-1.8 6.5 0l7.9 7.9c1.8 1.8 1.8 4.7 0 6.5l0 0c-1.8 1.8-4.7 1.8-6.5 0z"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+              </svg>
+            </div>
+            <h3 class="service-title">توفر كافة الأدوية</h3>
+            <p class="service-desc">نوفر معظم الأدوية المحلية والمستوردة، وتوفير الأدوية النادرة والبدائل الآمنة تحت إشراف صيدلي.</p>
+          </article>
+
+          <!-- Service 3: Pharmacist Consultation -->
+          <article class="service-card">
+            <div class="service-icon-box">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                <line x1="9" y1="9" x2="15" y2="9"/>
+                <line x1="12" y1="6" x2="12" y2="12"/>
+              </svg>
+            </div>
+            <h3 class="service-title">استشارة الصيدلي</h3>
+            <p class="service-desc">صيدلي متخصص متواجد للإجابة على استفساراتك حول جرعات الأدوية، التداخلات الدوائية، وإرشادات الاستخدام.</p>
+          </article>
+
+          <!-- Service 4: Medical Supplies -->
+          <article class="service-card">
+            <div class="service-icon-box">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+              </svg>
+            </div>
+            <h3 class="service-title">أدوات ومستلزمات طبية</h3>
+            <p class="service-desc">أجهزة قياس الضغط والسكر، مستلزمات العناية بالجروح، ومستلزمات الأطفال والعناية الشخصية لأشهر الماركات.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY CHOOSE US SECTION -->
+    <section class="why-us-section" id="why-us">
+      <div class="container">
+        
+        <div class="section-header">
+          <span class="section-badge">ثقتكم مسؤوليتنا</span>
+          <h2 class="section-title">لماذا يفضل جيراننا صيدلية الشفاء؟</h2>
+          <p class="section-subtitle">نضع صحة العميل وراحته في المقام الأول من خلال تقديم خدمة دواك بأسلوب ودود وموثوق.</p>
+        </div>
+
+        <div class="why-grid">
+          
+          <div class="why-card">
+            <div class="why-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+            </div>
+            <h3 class="why-title">سرعة فائقة في الاستجابة والتوصيل</h3>
+            <p class="why-desc">نعلم أن الدواء لا يحتمل التأخير، لذلك يحرص فريق التوصيل على إنهاء طلبك وتوصيله فور استلامه.</p>
+          </div>
+
+          <div class="why-card">
+            <div class="why-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+            </div>
+            <h3 class="why-title">صيدلي متخصص يهتم بصحتك</h3>
+            <p class="why-desc">لا نكتفي ببيع الدواء، بل نحرص على شرح طريقة الاستعمال والجرعات الصحيحة والتأكد من ملاءمته لحالتك.</p>
+          </div>
+
+          <div class="why-card">
+            <div class="why-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+              </svg>
+            </div>
+            <h3 class="why-title">تنوع ونقص أقل في الأصناف</h3>
+            <p class="why-desc">مخزون دائم ومحدث من الأدوية والمستلزمات، وفي حالة النقص نقوم بالبحث وتوفير الدواء لك في أقرب وقت.</p>
+          </div>
+
+          <div class="why-card">
+            <div class="why-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+              </svg>
+            </div>
+            <h3 class="why-title">أسعار رسمية وأمان كامل</h3>
+            <p class="why-desc">جميع المنتجات والأدوية خاضعة للتسعير الرسمي ومحفوظة في ظروف تخزين وتبريد مثالية تضمن فاعليتها.</p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- LOCATION & WORKING HOURS SECTION -->
+    <section class="location-section" id="location">
+      <div class="container">
+        
+        <div class="section-header">
+          <span class="section-badge">تفضلوا بزيارتنا</span>
+          <h2 class="section-title">العنوان وساعات العمل</h2>
+          <p class="section-subtitle">يسعدنا استقبالكم في مقر الصيدلية أو خدمتكم عبر الهاتف والتوصيل.</p>
+        </div>
+
+        <div class="location-grid">
+          
+          <!-- Hours & Details Card -->
+          <div class="location-info-card">
+            <div>
+              <div class="info-group">
+                <div class="info-header">
+                  <div class="info-icon-wrapper">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                    </svg>
+                  </div>
+                  <h3>عنوان الصيدلية</h3>
+                </div>
+                <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">
+                  مصر - القاهرة - شارع الجلاء الرئيسي، بجوار ميدان الساعة، أمام مركز المأكولات.
+                </p>
+              </div>
+
+              <div class="info-group">
+                <div class="info-header">
+                  <div class="info-icon-wrapper">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                  </div>
+                  <h3>جدول مواعيد العمل</h3>
+                </div>
+
+                <table class="hours-table">
+                  <tr>
+                    <td class="day"><span class="badge-open">مفتوح</span> السبت - الخميس</td>
+                    <td class="time">9:00 صباحًا - 12:00 منتصف الليل</td>
+                  </tr>
+                  <tr>
+                    <td class="day">الجمعة</td>
+                    <td class="time">1:00 ظهرًا - 12:00 منتصف الليل</td>
+                  </tr>
+                  <tr>
+                    <td class="day" colspan="2" style="font-size: 0.825rem; color: var(--primary); padding-top: 0.75rem;">
+                      💡 خدمة التوصيل السريع متاحة طوال ساعات العمل.
+                    </td>
+                  </tr>
+                </table>
+              </div>
+
+              <div class="info-group">
+                <div class="info-header">
+                  <div class="info-icon-wrapper">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>
+                  </div>
+                  <h3>أرقام التواصل والتوصيل</h3>
+                </div>
+                <p style="color: var(--text-main); font-weight: 700; font-size: 1.1rem; direction: ltr; text-align: right;">
+                  0100 000 0000 / 02 2345 6789
+                </p>
+              </div>
+            </div>
+
+            <a href="https://wa.me/201000000000" target="_blank" rel="noopener" class="btn btn-whatsapp" style="margin-top: 1rem;">
+              <svg class="btn-icon" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.84 14.09c-.25.7-.144 1.29-.71 1.83-.56.54-1.31.78-2.07.78-1.5 0-3.33-.8-4.83-2.3-1.5-1.5-2.3-3.33-2.3-4.83 0-.76.24-1.51.78-2.07.54-.566 1.13-.46 1.83-.21l1.19 1.19c.35.35.35.91 0 1.26l-.42.42c-.2.2-.2.51 0 .71.74.74 1.7 1.7 2.44 2.44.2.2.51.2.71 0l.42-.42c.35-.35.91-.35 1.26 0l1.19 1.19c.26.25.26.85.01 1.11z"/></svg>
+              <span>تواصل معنا مباشرة عبر واتساب</span>
+            </a>
+          </div>
+
+          <!-- Map Interactive Style Card -->
+          <div class="map-card">
+            <div class="map-placeholder-bg">
+              <div class="map-graphic"></div>
+              <div class="map-pin-container">
+                <div class="map-pin">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M12 2v20M2 12h20"/>
+                  </svg>
+                </div>
+                <div class="map-label">صيدلية الشفاء</div>
+              </div>
+            </div>
+
+            <div></div><!-- Spacer -->
+
+            <div class="map-card-footer">
+              <div class="map-address-summary">
+                <p>مقر صيدلية الشفاء</p>
+                <span>شارع الجلاء الرئيسي، أجا</span>
+              </div>
+              <a href="https://maps.google.com" target="_blank" rel="noopener" class="btn btn-outline" style="min-height: 42px; padding: 0.5rem 1rem; font-size: 0.875rem;">
+                <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+                </svg>
+                <span>فتح في خرائط جوجل</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT & FAST CTA SECTION -->
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <div class="contact-wrapper">
+          <span class="section-badge" style="background-color: rgba(255,255,255,0.15); color: #FFFFFF; border-color: rgba(255,255,255,0.25);">جاهزون لخدمتكم فورًا</span>
+          <h2 class="section-title">محتاج دواء؟ أرسل الروشتة أو طلبك فورًا</h2>
+          <p class="section-subtitle">تواصل معنا عبر واتساب أو الهاتف وسيصلك الدواء في أسرع وقت بدقة وأمان.</p>
+
+          <div class="contact-buttons-grid">
+            <a href="https://wa.me/201000000000?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B4%D9%81%D8%A7%D8%A1%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%B3%D8%A4%D8%A7%D9%84%20%D8%B9%D9%86%20%D8%B7%D9%84%D8%A8%D9%8A%D8%A9" target="_blank" rel="noopener" class="btn btn-contact-whatsapp">
+              <svg class="btn-icon" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.84 14.09c-.25.7-.144 1.29-.71 1.83-.56.54-1.31.78-2.07.78-1.5 0-3.33-.8-4.83-2.3-1.5-1.5-2.3-3.33-2.3-4.83 0-.76.24-1.51.78-2.07.54-.566 1.13-.46 1.83-.21l1.19 1.19c.35.35.35.91 0 1.26l-.42.42c-.2.2-.2.51 0 .71.74.74 1.7 1.7 2.44 2.44.2.2.51.2.71 0l.42-.42c.35-.35.91-.35 1.26 0l1.19 1.19c.26.25.26.85.01 1.11z"/></svg>
+              <span>محادثة واتساب مباشرة</span>
+            </a>
+
+            <a href="tel:01000000000" class="btn btn-contact-phone">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span>اتصل بنا: 01000000000</span>
+            </a>
+          </div>
+
+          <div class="social-links-row">
+            <!-- Facebook Icon -->
+            <a href="https://facebook.com" target="_blank" rel="noopener" class="social-btn" aria-label="فيسبوك صيدلية الشفاء">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+              </svg>
+            </a>
+            <!-- WhatsApp Icon -->
+            <a href="https://wa.me/201000000000" target="_blank" rel="noopener" class="social-btn" aria-label="واتساب صيدلية الشفاء">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.84 14.09c-.25.7-.144 1.29-.71 1.83-.56.54-1.31.78-2.07.78-1.5 0-3.33-.8-4.83-2.3-1.5-1.5-2.3-3.33-2.3-4.83 0-.76.24-1.51.78-2.07.54-.566 1.13-.46 1.83-.21l1.19 1.19c.35.35.35.91 0 1.26l-.42.42c-.2.2-.2.51 0 .71.74.74 1.7 1.7 2.44 2.44.2.2.51.2.71 0l.42-.42c.35-.35.91-.35 1.26 0l1.19 1.19c.26.25.26.85.01 1.11z"/>
+              </svg>
+            </a>
+          </div>
+
+          <!-- FAQ Accordion Container -->
+          <div class="faq-wrapper">
+            <h3 class="faq-title">الأسئلة الشائعة</h3>
+            
+            <div class="faq-accordion">
+              <div class="faq-item">
+                <button class="faq-header" aria-expanded="false">
+                  <span>ما هي مناطق التوصيل المتاحة لديكم؟</span>
+                  <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-body">
+                  نغطي جميع المناطق المجاورة والحي المحيط بصرعة، ويسعدنا توصيل طلبكم خلال 20 إلى 45 دقيقة من تأكيد الطلب عبر واتساب.
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-header" aria-expanded="false">
+                  <span>كيف يمكنني التأكد من توفر دواء معين؟</span>
+                  <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-body">
+                  يمكنك ببساطة إرسال اسم الدواء أو صورته عبر الواتساب وسيرد عليك الصيدلي فورًا بتأكيد التوفر والسعر أو إيجاد البديل المناسب بموافقتك.
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-header" aria-expanded="false">
+                  <span>ما هي طرق الدفع المتاحة؟</span>
+                  <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-body">
+                  يمكنك الدفع كاش عند استلام الطلب مع مندوب التوصيل، أو الدفع الإلكتروني عبر محفظة فودافون كاش أو المحافظ الإلكترونية.
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        
+        <!-- Brand Info -->
+        <div class="footer-brand">
+          <div class="brand-logo">
+            <div class="logo-icon" style="background: var(--primary);">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M12 2v20M2 12h20"/>
+              </svg>
+            </div>
+            <div class="logo-text">
+              <span class="logo-title" style="color: #FFFFFF;">صيدلية الشفاء</span>
+              <span class="logo-subtitle" style="color: #94A3B8;">رعايتكم صحتنا الأكبر</span>
+            </div>
+          </div>
+          <p>
+            صيدلية محلية موثوقة تقدم الخدمات الدوائية والاستشارات الطبية والمستلزمات لأهالي المنطقة بكل ود واحترافية.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="footer-heading">روابط سريعة</h4>
+          <ul class="footer-links">
+            <li><a href="#hero">الرئيسية</a></li>
+            <li><a href="#services">خدماتنا الدوائية</a></li>
+            <li><a href="#why-us">عن صيدلية الشفاء</a></li>
+            <li><a href="#location">الموقع ومواعيد العمل</a></li>
+            <li><a href="#contact">تواصل وتوصيل</a></li>
+          </ul>
+        </div>
+
+        <!-- Working Hours & Contact Quick Summary -->
+        <div>
+          <h4 class="footer-heading">ساعات العمل والتواصل</h4>
+          <ul class="footer-links" style="color: #94A3B8;">
+            <li>⏰ يوميًا: 9:00 ص - 12:00 م</li>
+            <li>📍 شارع الجلاء الرئيسي - أجا</li>
+            <li>📞 0100 000 0000</li>
+            <li>💬 واتساب مباشر متوفر</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>جميع الحقوق محفوظة © صيدلية الشفاء 2026</p>
+        <p>تصميم وتطوير خاص بشركاء الرعاية الصحية المحلية</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Sticky WhatsApp Action for Mobile -->
+  <a href="https://wa.me/201000000000?text=%DD3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%B3%D8%A4%D8%A7%D9%84%20%D8%B9%D9%86%20%D8%AF%D9%88%D8%A7%D8%A1" target="_blank" rel="noopener" class="floating-whatsapp" aria-label="تواصل عبر واتساب فورًا">
+    <svg viewBox="0 0 24 24">
+      <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.84 14.09c-.25.7-.144 1.29-.71 1.83-.56.54-1.31.78-2.07.78-1.5 0-3.33-.8-4.83-2.3-1.5-1.5-2.3-3.33-2.3-4.83 0-.76.24-1.51.78-2.07.54-.566 1.13-.46 1.83-.21l1.19 1.19c.35.35.35.91 0 1.26l-.42.42c-.2.2-.2.51 0 .71.74.74 1.7 1.7 2.44 2.44.2.2.51.2.71 0l.42-.42c.35-.35.91-.35 1.26 0l1.19 1.19c.26.25.26.85.01 1.11z"/>
+    </svg>
+  </a>
+
+  <!-- Lightweight embedded JavaScript for interactive menu, FAQs & smooth behavior -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Mobile Drawer Toggle
+      const menuToggle = document.getElementById('menuToggle');
+      const navMenu = document.getElementById('navMenu');
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      if (menuToggle && navMenu) {
+        menuToggle.addEventListener('click', function() {
+          const isOpen = navMenu.classList.toggle('is-active');
+          menuToggle.setAttribute('aria-expanded', isOpen);
+        });
+
+        // Close drawer when clicking a link
+        navLinks.forEach(link => {
+          link.addEventListener('click', function() {
+            navMenu.classList.remove('is-active');
+            menuToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // FAQ Accordion Interactivity
+      const faqHeaders = document.querySelectorAll('.faq-header');
+      faqHeaders.forEach(header => {
+        header.addEventListener('click', function() {
+          const item = this.parentElement;
+          const isOpen = item.classList.contains('is-open');
+
+          // Close all open FAQs
+          document.querySelectorAll('.faq-item').forEach(i => {
+            i.classList.remove('is-open');
+            i.querySelector('.faq-header').setAttribute('aria-expanded', 'false');
+          });
+
+          if (!isOpen) {
+            item.classList.add('is-open');
+            this.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+
+      // Highlight active nav link on scroll
+      const sections = document.querySelectorAll('section[id]');
+      window.addEventListener('scroll', function() {
+        const scrollY = window.pageYOffset;
+        sections.forEach(current => {
+          const sectionHeight = current.offsetHeight;
+          const sectionTop = current.offsetTop - 100;
+          const sectionId = current.getAttribute('id');
+          const navItem = document.querySelector('.nav-menu a[href*=' + sectionId + ']');
+          
+          if (navItem) {
+            if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+              navItem.classList.add('active');
+            } else {
+              navItem.classList.remove('active');
+            }
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
